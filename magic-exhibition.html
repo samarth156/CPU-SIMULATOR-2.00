@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Spellbound Science & Computer Exhibition</title>
+<meta name="claude:search" content="A magical-themed website for a student science and computer science exhibition. Visitors see animated rainbow borders, hand-drawn style wand, crystal ball and potion sketches, twinkling stars, a project gallery and a tiny CPU simulator they can step through. Looks like a wizard's spellbook.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17102b; --card:#221848; --ink:#f6eeff; --muted:#c3b4e6;
+  --pink:#ff5fa2; --gold:#ffd166; --mint:#4de3c1; --sky:#5ab8ff; --violet:#a66bff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){ --bg:#fff7ec; --card:#ffffff; --ink:#2b1a4d; --muted:#6a5a8c; }
+}
+:root[data-theme="light"]{ --bg:#fff7ec; --card:#ffffff; --ink:#2b1a4d; --muted:#6a5a8c; }
+:root[data-theme="dark"]{ --bg:#17102b; --card:#221848; --ink:#f6eeff; --muted:#c3b4e6; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;line-height:1.65;overflow-x:hidden}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:'Cinzel Decorative','Georgia',serif;margin:0 0 .4em;line-height:1.2}
+.hand{font-family:'Caveat','Comic Sans MS',cursive;font-size:1.5rem;color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:.4rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.6rem 1rem;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px)}
+nav a{color:var(--ink);text-decoration:none;padding:.3rem .9rem;border-radius:99px;font-family:'Caveat',cursive;font-size:1.35rem}
+nav a:hover,nav a:focus-visible{background:var(--violet);color:#fff;outline:none}
+nav button{margin-left:.4rem}
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem}
+section{padding:3rem 0}
+.hero{text-align:center;padding:3rem 0 2rem}
+.hero h1{font-size:clamp(1.9rem,7vw,3.8rem);background:linear-gradient(90deg,var(--pink),var(--gold),var(--mint),var(--sky),var(--violet),var(--pink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.hero p{max-width:34rem;margin:.6rem auto;color:var(--muted)}
+.wand{width:min(300px,70vw);height:auto;margin:0 auto;display:block}
+.wand .spark{transform-box:fill-box;transform-origin:center;animation:twinkle 1.6s ease-in-out infinite}
+.wand .spark:nth-of-type(2){animation-delay:.5s}.wand .spark:nth-of-type(3){animation-delay:1s}
+.wand g.stick{transform-origin:60px 230px;animation:wave 3.2s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-12deg)}}
+@keyframes twinkle{50%{transform:scale(.3);opacity:.3}}
+.sketch path,.sketch circle,.sketch ellipse,.sketch line,.sketch polyline,.sketch rect{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.draw *{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btn{font-family:'Caveat',cursive;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet));border:0;border-radius:99px;padding:.45rem 1.4rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:0 8px 20px #a66bff66}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.alt{background:var(--card);color:var(--ink);border:2px dashed var(--violet);padding:.2rem .9rem;font-size:1.15rem}
+/* rainbow spinning border */
+.frame{position:relative;border-radius:20px;padding:4px;background:conic-gradient(from var(--a,0deg),var(--pink),var(--gold),var(--mint),var(--sky),var(--violet),var(--pink));animation:spin 5s linear infinite}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.frame>.in{background:var(--card);border-radius:17px;padding:1.3rem;height:100%}
+/* dashed marching border */
+.march{border:3px dashed var(--mint);border-radius:16px;padding:1.2rem;background:var(--card);animation:marchc 4s linear infinite}
+@keyframes marchc{0%{border-color:var(--mint)}25%{border-color:var(--gold)}50%{border-color:var(--pink)}75%{border-color:var(--sky)}100%{border-color:var(--mint)}}
+/* glowing pulse border */
+.glow{border:3px solid var(--violet);border-radius:16px;padding:1.2rem;background:var(--card);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #a66bff33,0 0 28px var(--pink);border-color:var(--pink)}}
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.chip{font-family:'Caveat',cursive;font-size:1.25rem;border:2px solid var(--violet);background:transparent;color:var(--ink);border-radius:99px;padding:.1rem 1rem;cursor:pointer}
+.chip.on{background:var(--violet);color:#fff}
+.proj{transition:transform .3s}
+.proj:hover{transform:rotate(-1.5deg) scale(1.03)}
+.proj svg{width:72px;height:72px;display:block;margin-bottom:.5rem}
+.tag{font-family:'Caveat',cursive;color:var(--mint);font-size:1.2rem}
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:flex;gap:1rem;padding:.7rem 0;border-bottom:2px dotted var(--violet)}
+.sched b{min-width:5.5rem;font-family:'Caveat',cursive;font-size:1.4rem;color:var(--gold)}
+/* CPU demo */
+.cpu{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.reg{font-family:'Caveat',cursive;font-size:2.2rem;color:var(--gold)}
+.code div{padding:.15rem .6rem;border-radius:8px;font-family:ui-monospace,Menlo,monospace;font-size:.95rem;color:var(--muted)}
+.code div.cur{background:var(--pink);color:#fff;transform:translateX(8px);transition:transform .2s}
+.orb{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--sky) 40%,var(--violet));animation:float 4s ease-in-out infinite;margin:0 auto}
+@keyframes float{50%{transform:translateY(-14px)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+footer{text-align:center;padding:2rem 1rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.draw *{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav aria-label="Main">
+  <a href="#home">Home</a><a href="#projects">Projects</a><a href="#schedule">Schedule</a><a href="#cpu">CPU Lab</a>
+  <button class="btn alt" id="theme" type="button">Switch light / dark</button>
+</nav>
+
+<header class="hero wrap" id="home">
+  <svg class="wand sketch draw" viewBox="0 0 300 260" role="img" aria-label="Sketch of a magic wand casting stars">
+    <g class="stick" stroke="#ffd166" stroke-width="5">
+      <line x1="60" y1="230" x2="210" y2="80"/>
+      <line x1="200" y1="90" x2="222" y2="68" stroke="#ff5fa2" stroke-width="9"/>
+    </g>
+    <g stroke="#4de3c1" stroke-width="3">
+      <path class="spark" d="M235 40 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/>
+      <path class="spark" d="M150 30 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+      <path class="spark" d="M270 110 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+    </g>
+    <path d="M225 70 q30 -10 20 40 t-50 60" stroke="#a66bff" stroke-width="3" stroke-dasharray="4 8"/>
+  </svg>
+  <p class="hand">Step right in, young wizards!</p>
+  <h1>The Spellbound Science &amp; Computer Exhibition</h1>
+  <p>Student-made experiments, programs and inventions that turn ordinary ideas into everyday magic.</p>
+  <p><button class="btn" id="cast" type="button">Cast a spell</button></p>
+</header>
+
+<main class="wrap">
+  <section id="projects" class="reveal">
+    <h2>Magical Projects</h2>
+    <p>Pick a school of magic to filter the gallery.</p>
+    <div class="chips" role="group" aria-label="Filter projects">
+      <button class="chip on" data-f="all" type="button">All</button>
+      <button class="chip" data-f="sci" type="button">Science</button>
+      <button class="chip" data-f="cs" type="button">Computer science</button>
+    </div>
+    <div class="grid" id="gallery">
+      <div class="proj" data-c="cs"><div class="frame"><div class="in">
+        <svg class="sketch" viewBox="0 0 72 72" stroke="#5ab8ff" stroke-width="3"><rect x="10" y="14" width="52" height="34" rx="4"/><line x1="24" y1="60" x2="48" y2="60"/><polyline points="22,30 30,36 22,42"/><line x1="36" y1="42" x2="48" y2="42"/></svg>
+        <h3>CPU Simulator</h3><span class="tag">Computer science</span><p>Watch a tiny processor fetch, decode and execute spells.</p></div></div></div>
+      <div class="proj" data-c="sci"><div class="march">
+        <svg class="sketch" viewBox="0 0 72 72" stroke="#4de3c1" stroke-width="3"><path d="M28 10h16M31 10v18L14 58q-2 6 4 6h36q6 0 4-6L41 28V10"/><path d="M22 46h28" stroke="#ff5fa2"/><circle cx="32" cy="38" r="2"/><circle cx="42" cy="32" r="3"/></svg>
+        <h3>Rainbow Potion</h3><span class="tag">Science</span><p>Acids and indicators change colour right in the flask.</p></div></div>
+      <div class="proj" data-c="cs"><div class="glow">
+        <svg class="sketch" viewBox="0 0 72 72" stroke="#ffd166" stroke-width="3"><circle cx="36" cy="30" r="20"/><path d="M20 62q16-14 32 0z"/><path d="M26 26q6-8 14 0" stroke="#fff"/></svg>
+        <h3>Crystal Chatbot</h3><span class="tag">Computer science</span><p>A school helper that answers questions in plain words.</p></div></div>
+      <div class="proj" data-c="sci"><div class="frame"><div class="in">
+        <svg class="sketch" viewBox="0 0 72 72" stroke="#ff5fa2" stroke-width="3"><circle cx="36" cy="36" r="6"/><ellipse cx="36" cy="36" rx="28" ry="10"/><ellipse cx="36" cy="36" rx="28" ry="10" transform="rotate(60 36 36)"/><ellipse cx="36" cy="36" rx="28" ry="10" transform="rotate(120 36 36)"/></svg>
+        <h3>Atom Orbits</h3><span class="tag">Science</span><p>A model showing how electrons dance around a nucleus.</p></div></div></div>
+    </div>
+  </section>
+
+  <section id="schedule" class="reveal">
+    <h2>Event Schedule</h2>
+    <div class="march">
+      <ul class="sched">
+        <li><b>9:00 AM</b><span>Doors open and project set-up</span></li>
+        <li><b>10:30 AM</b><span>Live demos in the main hall</span></li>
+        <li><b>1:00 PM</b><span>Judges visit every stall</span></li>
+        <li><b>3:30 PM</b><span>Winners announced</span></li>
+      </ul>
+    </div>
+    <p class="hand">Edit the times and names to match your own event.</p>
+  </section>
+
+  <section id="cpu" class="reveal">
+    <h2>CPU Lab: Cast One Step at a Time</h2>
+    <div class="frame"><div class="in cpu">
+      <div class="code" id="code" aria-label="Program"></div>
+      <div>
+        <div class="orb" aria-hidden="true"></div>
+        <p>Register A</p><div class="reg" id="regA">0</div>
+        <p>Program counter</p><div class="reg" id="pc">0</div>
+        <p id="msg" aria-live="polite">Press Step to run the first instruction.</p>
+        <button class="btn" id="step" type="button">Step</button>
+        <button class="btn alt" id="reset" type="button">Reset</button>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer><p class="hand">Made with a little magic by students. See you at the exhibition!</p></footer>
+
+<script>
+// twinkling star sky
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');let stars=[],bursts=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight;stars=Array.from({length:Math.min(90,innerWidth/8)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.5,p:Math.random()*6,c:['#ffd166','#ff5fa2','#4de3c1','#5ab8ff','#a66bff'][Math.random()*5|0]}))}
+size();addEventListener('resize',size);
+(function loop(t){cx.clearRect(0,0,cv.width,cv.height);
+ stars.forEach(s=>{cx.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+s.p));cx.fillStyle=s.c;cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});
+ bursts=bursts.filter(b=>b.l>0);bursts.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.08;b.l--;cx.globalAlpha=b.l/60;cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,3,0,7);cx.fill()});
+ requestAnimationFrame(loop)})(0);
+document.getElementById('cast').addEventListener('click',e=>{const r=e.target.getBoundingClientRect();
+ for(let i=0;i<70;i++){const a=Math.random()*6.28,v=Math.random()*5+1;bursts.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:60,c:['#ffd166','#ff5fa2','#4de3c1','#5ab8ff','#a66bff'][i%5]})}});
+// theme
+const root=document.documentElement;
+document.getElementById('theme').addEventListener('click',()=>{
+ const dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#17102b';
+ root.setAttribute('data-theme',dark?'light':'dark')});
+// filter
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ document.querySelectorAll('#gallery .proj').forEach(p=>p.style.display=(c.dataset.f==='all'||p.dataset.c===c.dataset.f)?'':'none')}));
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// CPU demo
+const prog=[['LOAD',5],['ADD',3],['ADD',2],['PRINT'],['HALT']];let A=0,pc=0,done=false;
+const codeEl=document.getElementById('code');
+function draw(){codeEl.innerHTML=prog.map((p,i)=>`<div class="${i===pc&&!done?'cur':''}">${i}: ${p.join(' ')}</div>`).join('');
+ document.getElementById('regA').textContent=A;document.getElementById('pc').textContent=pc}
+document.getElementById('step').addEventListener('click',()=>{
+ if(done)return;const [op,n]=prog[pc];const m=document.getElementById('msg');
+ if(op==='LOAD'){A=n;m.textContent=`Fetched LOAD ${n}: A is now ${A}.`}
+ else if(op==='ADD'){A+=n;m.textContent=`Fetched ADD ${n}: A is now ${A}.`}
+ else if(op==='PRINT'){m.textContent=`PRINT: the answer is ${A}!`}
+ else{done=true;m.textContent='HALT: the spell is complete.'}
+ if(!done)pc++;draw()});
+document.getElementById('reset').addEventListener('click',()=>{A=0;pc=0;done=false;document.getElementById('msg').textContent='Press Step to run the first instruction.';draw()});
+draw();
+</script>
+</body>
+</html>

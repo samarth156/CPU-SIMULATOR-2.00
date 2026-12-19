@@ -1,0 +1,73 @@
+:root{
+  --bg:#17102b; --card:#221848; --ink:#f6eeff; --muted:#c3b4e6;
+  --pink:#ff5fa2; --gold:#ffd166; --mint:#4de3c1; --sky:#5ab8ff; --violet:#a66bff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){ --bg:#fff7ec; --card:#ffffff; --ink:#2b1a4d; --muted:#6a5a8c; }
+}
+:root[data-theme="light"]{ --bg:#fff7ec; --card:#ffffff; --ink:#2b1a4d; --muted:#6a5a8c; }
+:root[data-theme="dark"]{ --bg:#17102b; --card:#221848; --ink:#f6eeff; --muted:#c3b4e6; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;line-height:1.65;overflow-x:hidden}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:'Cinzel Decorative','Georgia',serif;margin:0 0 .4em;line-height:1.2}
+.hand{font-family:'Caveat','Comic Sans MS',cursive;font-size:1.5rem;color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:.4rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.6rem 1rem;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px)}
+nav a{color:var(--ink);text-decoration:none;padding:.3rem .9rem;border-radius:99px;font-family:'Caveat',cursive;font-size:1.35rem}
+nav a:hover,nav a:focus-visible{background:var(--violet);color:#fff;outline:none}
+nav button{margin-left:.4rem}
+.wrap{max-width:980px;margin:0 auto;padding:0 1.2rem}
+section{padding:3rem 0}
+.hero{text-align:center;padding:3rem 0 2rem}
+.hero h1{font-size:clamp(1.9rem,7vw,3.8rem);background:linear-gradient(90deg,var(--pink),var(--gold),var(--mint),var(--sky),var(--violet),var(--pink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.hero p{max-width:34rem;margin:.6rem auto;color:var(--muted)}
+.wand{width:min(300px,70vw);height:auto;margin:0 auto;display:block}
+.wand .spark{transform-box:fill-box;transform-origin:center;animation:twinkle 1.6s ease-in-out infinite}
+.wand .spark:nth-of-type(2){animation-delay:.5s}.wand .spark:nth-of-type(3){animation-delay:1s}
+.wand g.stick{transform-origin:60px 230px;animation:wave 3.2s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-12deg)}}
+@keyframes twinkle{50%{transform:scale(.3);opacity:.3}}
+.sketch path,.sketch circle,.sketch ellipse,.sketch line,.sketch polyline,.sketch rect{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.draw *{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btn{font-family:'Caveat',cursive;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet));border:0;border-radius:99px;padding:.45rem 1.4rem;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:0 8px 20px #a66bff66}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.alt{background:var(--card);color:var(--ink);border:2px dashed var(--violet);padding:.2rem .9rem;font-size:1.15rem}
+/* rainbow spinning border */
+.frame{position:relative;border-radius:20px;padding:4px;background:conic-gradient(from var(--a,0deg),var(--pink),var(--gold),var(--mint),var(--sky),var(--violet),var(--pink));animation:spin 5s linear infinite}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.frame>.in{background:var(--card);border-radius:17px;padding:1.3rem;height:100%}
+/* dashed marching border */
+.march{border:3px dashed var(--mint);border-radius:16px;padding:1.2rem;background:var(--card);animation:marchc 4s linear infinite}
+@keyframes marchc{0%{border-color:var(--mint)}25%{border-color:var(--gold)}50%{border-color:var(--pink)}75%{border-color:var(--sky)}100%{border-color:var(--mint)}}
+/* glowing pulse border */
+.glow{border:3px solid var(--violet);border-radius:16px;padding:1.2rem;background:var(--card);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #a66bff33,0 0 28px var(--pink);border-color:var(--pink)}}
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.chip{font-family:'Caveat',cursive;font-size:1.25rem;border:2px solid var(--violet);background:transparent;color:var(--ink);border-radius:99px;padding:.1rem 1rem;cursor:pointer}
+.chip.on{background:var(--violet);color:#fff}
+.proj{transition:transform .3s}
+.proj:hover{transform:rotate(-1.5deg) scale(1.03)}
+.proj svg{width:72px;height:72px;display:block;margin-bottom:.5rem}
+.tag{font-family:'Caveat',cursive;color:var(--mint);font-size:1.2rem}
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:flex;gap:1rem;padding:.7rem 0;border-bottom:2px dotted var(--violet)}
+.sched b{min-width:5.5rem;font-family:'Caveat',cursive;font-size:1.4rem;color:var(--gold)}
+/* CPU demo */
+.cpu{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.reg{font-family:'Caveat',cursive;font-size:2.2rem;color:var(--gold)}
+.code div{padding:.15rem .6rem;border-radius:8px;font-family:ui-monospace,Menlo,monospace;font-size:.95rem;color:var(--muted)}
+.code div.cur{background:var(--pink);color:#fff;transform:translateX(8px);transition:transform .2s}
+.orb{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--sky) 40%,var(--violet));animation:float 4s ease-in-out infinite;margin:0 auto}
+@keyframes float{50%{transform:translateY(-14px)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+footer{text-align:center;padding:2rem 1rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.draw *{stroke-dashoffset:0}}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Spellbound Science & Computer Exhibition</title>
+<meta name="claude:search" content="A magical-themed website for a student science and computer science exhibition. Visitors see animated rainbow borders, hand-drawn style wand, crystal ball and potion sketches, twinkling stars, a project gallery and a tiny CPU simulator they can step through. Looks like a wizard's spellbook.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav aria-label="Main">
+  <a href="#home">Home</a><a href="#projects">Projects</a><a href="#schedule">Schedule</a><a href="#cpu">CPU Lab</a>
+  <button class="btn alt" id="theme" type="button">Switch light / dark</button>
+</nav>
+
+<header class="hero wrap" id="home">
+  <svg class="wand sketch draw" viewBox="0 0 300 260" role="img" aria-label="Sketch of a magic wand casting stars">
+    <g class="stick" stroke="#ffd166" stroke-width="5">
+      <line x1="60" y1="230" x2="210" y2="80"/>
+      <line x1="200" y1="90" x2="222" y2="68" stroke="#ff5fa2" stroke-width="9"/>
+    </g>
+    <g stroke="#4de3c1" stroke-width="3">
+      <path class="spark" d="M235 40 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/>
+      <path class="spark" d="M150 30 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+      <path class="spark" d="M270 110 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+    </g>
+    <path d="M225 70 q30 -10 20 40 t-50 60" stroke="#a66bff" stroke-width="3" stroke-dasharray="4 8"/>
+  </svg>
+  <p class="hand">Step right in, young wizards!</p>
+  <h1>The Spellbound Science &amp; Computer Exhibition</h1>
+  <p>Student-made experiments, programs and inventions that turn ordinary ideas into everyday magic.</p>
+  <p><button class="btn" id="cast" type="button">Cast a spell</button></p>
+</header>
+
+<main class="wrap">
+  <section id="projects" class="reveal">
+    <h2>Magical Projects</h2>
+    <p>Pick a school of magic to filter the gallery.</p>
+    <div class="chips" role="group" aria-label="Filter projects">
+      <button class="chip on" data-f="all" type="button">All</button>
+      <button class="chip" data-f="sci" type="button">Science</button>
+      <button class="chip" data-f="cs" type="button">Computer science</button>
+    </div>
+    <div class="grid" id="gallery">
+      <div class="proj" data-c="cs"><div class="frame"><div class="in">
+        <svg class="sketch" viewBox="0 0 72 72" stroke="#5ab8ff" stroke-width="3"><rect x="10" y="14" width="52" height="34" rx="4"/><line x1="24" y1="60" x2="48" y2="60"/><polyline points="22,30 30,36 22,42"/><line x1="36" y1="42" x2="48" y2="42"/></svg>
+        <h3>CPU Simulator</h3><span class="tag">Computer science</span><p>Watch a tiny processor fetch, decode and execute spells.</p></div></div></div>
+      <div class="proj" data-c="sci"><div class="march">
+        <svg class="sketch" viewBox="0 0 72 72" stroke="#4de3c1" stroke-width="3"><path d="M28 10h16M31 10v18L14 58q-2 6 4 6h36q6 0 4-6L41 28V10"/><path d="M22 46h28" stroke="#ff5fa2"/><circle cx="32" cy="38" r="2"/><circle cx="42" cy="32" r="3"/></svg>
+        <h3>Rainbow Potion</h3><span class="tag">Science</span><p>Acids and indicators change colour right in the flask.</p></div></div>
+      <div class="proj" data-c="cs"><div class="glow">
+        <svg class="sketch" viewBox="0 0 72 72" stroke="#ffd166" stroke-width="3"><circle cx="36" cy="30" r="20"/><path d="M20 62q16-14 32 0z"/><path d="M26 26q6-8 14 0" stroke="#fff"/></svg>
+        <h3>Crystal Chatbot</h3><span class="tag">Computer science</span><p>A school helper that answers questions in plain words.</p></div></div>
+      <div class="proj" data-c="sci"><div class="frame"><div class="in">
+        <svg class="sketch" viewBox="0 0 72 72" stroke="#ff5fa2" stroke-width="3"><circle cx="36" cy="36" r="6"/><ellipse cx="36" cy="36" rx="28" ry="10"/><ellipse cx="36" cy="36" rx="28" ry="10" transform="rotate(60 36 36)"/><ellipse cx="36" cy="36" rx="28" ry="10" transform="rotate(120 36 36)"/></svg>
+        <h3>Atom Orbits</h3><span class="tag">Science</span><p>A model showing how electrons dance around a nucleus.</p></div></div></div>
+    </div>
+  </section>
+
+  <section id="schedule" class="reveal">
+    <h2>Event Schedule</h2>
+    <div class="march">
+      <ul class="sched">
+        <li><b>9:00 AM</b><span>Doors open and project set-up</span></li>
+        <li><b>10:30 AM</b><span>Live demos in the main hall</span></li>
+        <li><b>1:00 PM</b><span>Judges visit every stall</span></li>
+        <li><b>3:30 PM</b><span>Winners announced</span></li>
+      </ul>
+    </div>
+    <p class="hand">Edit the times and names to match your own event.</p>
+  </section>
+
+  <section id="cpu" class="reveal">
+    <h2>CPU Lab: Cast One Step at a Time</h2>
+    <div class="frame"><div class="in cpu">
+      <div class="code" id="code" aria-label="Program"></div>
+      <div>
+        <div class="orb" aria-hidden="true"></div>
+        <p>Register A</p><div class="reg" id="regA">0</div>
+        <p>Program counter</p><div class="reg" id="pc">0</div>
+        <p id="msg" aria-live="polite">Press Step to run the first instruction.</p>
+        <button class="btn" id="step" type="button">Step</button>
+        <button class="btn alt" id="reset" type="button">Reset</button>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer><p class="hand">Made with a little magic by students. See you at the exhibition!</p></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
